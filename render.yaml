@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: schedule-management-system
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: pnpm install && pnpm run build
+    startCommand: pnpm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+    healthCheckPath: /
